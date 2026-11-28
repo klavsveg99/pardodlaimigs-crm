@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\WpformEntryResource\Pages;
+use App\Models\User;
 use App\Models\WpformEntry;
 use App\Support\PhoneFormat;
 use Filament\Actions\Action;
@@ -203,10 +204,27 @@ class WpformEntryResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')->label('Statuss')
                     ->options(self::STATUSES),
-                Tables\Filters\Filter::make('linked_client')->label('Piesaistīts klientam')
-                    ->query(fn ($q) => $q->whereNotNull('client_id')),
-                Tables\Filters\Filter::make('unlinked')->label('Bez klienta')
-                    ->query(fn ($q) => $q->whereNull('client_id')),
+                Tables\Filters\SelectFilter::make('form_name')->label('Kontaktformas veids')
+                    ->options([
+                        WpformEntry::FORM_MAIN => WpformEntry::FORM_MAIN,
+                        WpformEntry::FORM_PROPERTY => WpformEntry::FORM_PROPERTY,
+                    ]),
+                // Aģenta filtrs atlasa pieteikumus pēc to īpašumu īpašnieka.
+                Tables\Filters\SelectFilter::make('agent_id')->label('Aģents')
+                    ->options(fn (): array => User::query()
+                        ->assignable()
+                        ->orderBy('name')
+                        ->pluck('name', 'id')
+                        ->all())
+                    ->searchable()
+                    ->query(fn (Builder $query, array $data): Builder => $query->when(
+                        filled($data['value'] ?? null),
+                        fn (Builder $query): Builder => $query->whereHas(
+                            'property',
+                            fn (Builder $property): Builder => $property->where('owner_user_id', $data['value']),
+                        ),
+                    ))
+                    ->visible(fn (): bool => auth()->user()?->can('manage') ?? false),
             ])
             ->actions([
                 ActionGroup::make([
