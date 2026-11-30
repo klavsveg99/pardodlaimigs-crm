@@ -98,9 +98,6 @@ class PropertyMarketingController extends Controller
             'agentEmail' => $agent?->email,
             'agentAvatar' => $agent?->avatar_url,
             'listingId' => $property->wp_post_id ? 'ID-'.$property->wp_post_id : 'ID-'.$property->id,
-            'listingDate' => ($property->sale_started_at ?? $property->updated_at)
-                ?->locale('lv')
-                ->translatedFormat('F Y'),
             'pricePerSqm' => ($property->price_eur > 0 && $priceArea > 0)
                 ? (int) round((float) $property->price_eur / $priceArea)
                 : null,

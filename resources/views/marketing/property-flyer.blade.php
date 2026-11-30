@@ -204,7 +204,7 @@
         .agent-role { margin: 0; color: #ffffff; font-size: 13px; opacity: 0.9; }
         .agent-contact { flex: 1; text-align: right; min-width: 0; }
         .agent-contact p { margin: 0; color: #ffffff; font-size: 14px; font-weight: 500; word-break: break-word; }
-        .flyer-meta { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f3f4f6; }
+        .flyer-meta { display: flex; justify-content: flex-end; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f3f4f6; }
         .flyer-meta span { color: #9ca3af; font-size: 11px; }
 
         /* PDF capture klons - fiksēts A4. */
@@ -283,10 +283,6 @@
                 <div class="field">
                     <label>Platība (m²)</label>
                     <input type="text" data-bind="area" value="{{ $areaValue }}">
-                </div>
-                <div class="field">
-                    <label>Pārdošanas sākuma datums</label>
-                    <input type="text" data-bind="listingDate" value="{{ $listingDate }}">
                 </div>
                 <div class="field">
                     <div class="field-head">
@@ -424,7 +420,6 @@
                             </div>
                         </div>
                         <div class="flyer-meta">
-                            <span data-out="listingDate">{{ $listingDate }}</span>
                             <span>© pardodlaimigs.lv</span>
                         </div>
                     </div>

@@ -74,7 +74,6 @@
         ['Atrašanās vieta', $addressLine, 'address'],
         ['Kategorija', $categoryLabel, null],
         ['Statuss', $statusLabel, null],
-        ['Sludinājums kopš', $listingDate, 'listingDate'],
     ])->filter(fn (array $fact) => filled($fact[1]))->values();
 @endphp
 <!DOCTYPE html>
@@ -320,10 +319,6 @@
                         <label>Zemes platība (m²)</label>
                         <input type="text" data-bind="land" value="{{ $property->land_m2 }}">
                     </div>
-                </div>
-                <div class="field">
-                    <label>Pārdošanas sākuma datums</label>
-                    <input type="text" data-bind="listingDate" value="{{ $listingDate }}">
                 </div>
                 <div class="field">
                     <div class="field-head">
