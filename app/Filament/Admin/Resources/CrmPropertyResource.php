@@ -901,7 +901,8 @@ class CrmPropertyResource extends Resource
                         ->label('Atvērt mājaslapā')
                         ->icon('heroicon-o-arrow-top-right-on-square')
                         ->color('gray')
-                        ->url(fn (CrmProperty $record): string => (string) $record->public_url)
+                        ->visible(fn (CrmProperty $record): bool => $record->isPubliclyListed())
+                        ->url(fn (CrmProperty $record): string => $record->public_url)
                         ->openUrlInNewTab(),
                     Actions\ActionGroup::make([
                         Actions\Action::make('pdf_short')

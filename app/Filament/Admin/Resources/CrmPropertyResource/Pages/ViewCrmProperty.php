@@ -108,6 +108,7 @@ class ViewCrmProperty extends ViewRecord
         $actions[] = Actions\Action::make('open_site')
             ->label('Atvērt mājaslapā')
             ->icon('heroicon-o-arrow-top-right-on-square')
+            ->visible(fn (): bool => (bool) $this->record?->isPubliclyListed())
             ->url(fn () => $this->record->public_url)
             ->openUrlInNewTab();
 

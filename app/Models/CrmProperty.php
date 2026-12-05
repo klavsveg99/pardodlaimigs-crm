@@ -257,27 +257,17 @@ class CrmProperty extends Model
 
     public function getPublicUrlAttribute(): string
     {
-        // While the new site is not switched on, the public face of a property
-        // is still its WordPress post, so the CRM keeps linking there.
-        if (! config('site.enabled')) {
-            $base = rtrim((string) config('wp-bridge.wordpress.site_url'), '/');
-
-            if (filled($this->wp_post_id)) {
-                // Rezervēts ir publiski redzams (mu-plugin to publicē), tāpēc
-                // preview parametru tam nevajag - tikai melnrakstam, pārdotam
-                // un dzēstam.
-                $needsPreview = in_array($this->status, ['draft', 'sold', 'deleted'], true);
-                $preview = $needsPreview ? '&post_type=property&preview=true' : '';
-
-                return $base.'/?p='.(int) $this->wp_post_id.$preview;
-            }
-
-            return $base.'/ipasums/'.($this->slug ?: $this->id).'/';
-        }
-
+        // pardodlaimigs.lv is the static frontend (not WordPress any more), and
+        // its listing URL is /ipasums/<slug>/ regardless of wp_post_id.
         $base = rtrim((string) config('wp-bridge.public_url'), '/');
 
         return $base.'/ipasums/'.($this->slug ?: $this->id).'/';
+    }
+
+    /** Whether the public site shows this property at all. */
+    public function isPubliclyListed(): bool
+    {
+        return in_array($this->status, ['published', 'reserved'], true);
     }
 
     public function getCommissionPercentAttribute(): ?float
